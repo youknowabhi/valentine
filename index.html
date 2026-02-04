@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Important Question 👀</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fcefee;
+      font-family: sans-serif;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+    }
+
+    button {
+      padding: 10px 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: relative;
+    }
+
+    #text {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #ff4d6d;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Be my Valentine ?</h2>
+  <p>Answer honestly 😌</p>
+
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+
+  <div id="text"></div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const text = document.getElementById("text");
+  let tries = 0;
+
+  const messages = [
+    "Soch le dobara 🙂",
+    "Aaree bhutkuu mat kar naa 😕",
+    "Aaree mat kar naa plzz 😥",
+    "Ab meh roo dunga bata rhh hu 😫",
+    "Bas kar, YES hi likha hai ab 😌"
+  ];
+
+  noBtn.addEventListener("mouseenter", () => {
+    tries++;
+    noBtn.style.left = Math.random() * 80 - 40 + "px";
+    noBtn.style.top = Math.random() * 40 - 20 + "px";
+
+    if (tries <= messages.length) {
+      text.innerText = messages[tries - 1];
+    }
+  });
+
+  document.getElementById("yes").addEventListener("click", () => {
+    text.innerText = "Good choice 😏 Valentine confirmed ab party aapke tarafseehh yeahhhh🤩.";
+  });
+</script>
+
+</body>
+</html>
